@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Secure Login | Shlok Purwar</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Secure User Authentication</h1>
+    <p>Register, log in and view a protected profile.</p>
+    <form id="register"><h2>Register</h2><input name="name" placeholder="Full name" required>
+      <input name="email" type="email" placeholder="Email" required>
+      <input name="password" type="password" placeholder="Password (6+ characters)" required>
+      <button>Create account</button></form>
+    <form id="login"><h2>Login</h2><input name="email" type="email" placeholder="Email" required>
+      <input name="password" type="password" placeholder="Password" required><button>Login</button></form>
+    <div class="actions"><button id="profile">View profile</button><button id="logout">Logout</button></div>
+    <p id="message" role="status"></p>
+  </main><script src="app.js" defer></script>
+</body></html>
