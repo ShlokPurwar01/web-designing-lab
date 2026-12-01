@@ -1,0 +1,3 @@
+const form=document.querySelector("#form"),message=document.querySelector("#message"),list=document.querySelector("#students");
+form.addEventListener("submit",async e=>{e.preventDefault();const data=Object.fromEntries(new FormData(form));const r=await fetch("/api/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});const result=await r.json();message.textContent=result.message; if(r.ok)form.reset();});
+document.querySelector("#load").addEventListener("click",async()=>{const r=await fetch("/api/students");const rows=await r.json();list.replaceChildren(...rows.map(s=>{const li=document.createElement("li");li.textContent=s.name+" — "+s.course;return li;}));});
